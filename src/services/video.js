@@ -39,13 +39,7 @@ export const hero = {
 export const about = {
   title: ["A little", "about me"],
   body: "Hi, I'm Priyanshu. I edit video that holds attention past the first second: clean cuts, considered colour, and pacing built around the story you're telling.",
-  reel: {
-    id: "almighty-push",
-    title: "Gym × Akatsuki",
-    ratio: "16 / 9",
-    src: "/media/almighty-push.mp4",
-    poster: "/media/almighty-push.jpg",
-  },
+  reel: { ...clip("i-hate-creating-content", "I Hate Creating Content"), ratio: "16 / 9" },
 };
 
 export const skills = {
