@@ -3,7 +3,7 @@ import VideoTile from "./VideoTile";
 
 /**
  * One wide edit, as large as the screen allows at its own aspect ratio, with
- * its title and running time underneath. `heading` opens a run of panels.
+ * its running time underneath. `heading` opens a run of panels.
  */
 const VideoFeature = ({ index, heading, item }) => {
   const ratio = item.ratio ?? "16 / 9";
@@ -22,10 +22,12 @@ const VideoFeature = ({ index, heading, item }) => {
         }`}
       >
         <VideoTile data-reveal item={item} ratio={ratio} className="w-full" />
-        <p data-reveal className="mt-4 flex justify-between gap-4 font-mono text-[11px] tracking-[0.2em] uppercase text-muted">
-          <span className="text-ink/80">{item.title}</span>
-          {item.length && <span>{item.length}</span>}
-        </p>
+        {/* Running time only: the title stays on the video as its accessible name */}
+        {item.length && (
+          <p data-reveal className="mt-4 text-right font-mono text-[11px] tracking-[0.2em] uppercase text-muted">
+            {item.length}
+          </p>
+        )}
       </div>
     </Panel>
   );
