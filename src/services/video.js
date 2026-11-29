@@ -74,6 +74,15 @@ export const work = {
   title: "My work",
   edits: [
     {
+      id: "akgec",
+      title: "FC AKGEC",
+      length: "0:46",
+      ratio: "4 / 3",
+      tone: "bone",
+      src: "/media/akgec.mp4",
+      poster: "/media/akgec.jpg",
+    },
+    {
       id: "office-thorfinn",
       title: "Office × Thorfinn",
       length: "0:33",
