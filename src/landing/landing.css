@@ -1,0 +1,137 @@
+/* The home page. Big headings are handwritten in black, smaller titles are
+   bold Helvetica; red is for the pencil's marks and notes,
+   and the services and work titles. Everything drawn or made of felt moves in steps,
+   like stop motion. */
+
+/* ——— Pencil ——— */
+.pencil {
+  color: rgb(var(--accent));
+  overflow: visible;
+  pointer-events: none;
+  filter: url(#pencil-a);
+  animation: pencilBoil 0.66s step-end infinite;
+}
+.pencil path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Three slightly different wobbles of the same line */
+@keyframes pencilBoil {
+  0% { filter: url(#pencil-a); }
+  33% { filter: url(#pencil-b); }
+  66% { filter: url(#pencil-c); }
+}
+
+/* The handwriting only comes in one weight, so the bold is a thicker pencil */
+.pencil-bold {
+  -webkit-text-stroke: 0.045em currentColor;
+  paint-order: stroke fill;
+  stroke-linejoin: round;
+}
+
+/* Rough crayon, with gaps where the paper shows. For red writing only, and on
+   the text itself:
+   a boiling mark inside would redraw the filter on every wobble. */
+.crayon {
+  filter: url(#crayon);
+}
+@media (min-width: 768px) {
+  .crayon-title {
+    filter: url(#crayon-title);
+  }
+}
+.crayon-note {
+  filter: url(#crayon-note);
+}
+
+/* ——— Hero puppet ——— */
+.puppet-sway {
+  transform-origin: 50% 100%;
+  animation: puppetSway 2.4s steps(6) infinite alternate;
+}
+@keyframes puppetSway {
+  from { transform: rotate(-0.9deg); }
+  to { transform: rotate(1.1deg); }
+}
+
+/* ——— Services: the pencil circles the one you're on ——— */
+.service-ring path {
+  stroke-dasharray: 1 1.1;
+  stroke-dashoffset: 1.05;
+  transition: stroke-dashoffset 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+}
+.service-ring { opacity: 0; transition: opacity 0.15s; }
+a:hover > * > .service-ring,
+a:focus-visible > * > .service-ring { opacity: 1; }
+a:hover > * > .service-ring path,
+a:focus-visible > * > .service-ring path { stroke-dashoffset: 0; }
+
+/* ——— Work prints ——— */
+.print {
+  rotate: var(--tilt);
+  transition: rotate 0.5s cubic-bezier(0.34, 1.36, 0.64, 1), scale 0.5s cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+.print:hover,
+.print:focus-visible {
+  rotate: 0deg;
+  scale: 1.025;
+}
+
+/* ——— The shared contact card, in this page's type ——— */
+[data-world="gate"] #contact h2 {
+  max-width: none;
+  font-family: "Reenie Beanie", cursive;
+  /* The shared card sets its size inline */
+  font-size: clamp(3.4rem, 9vw, 8rem) !important;
+  font-weight: 400;
+  line-height: 0.98;
+  -webkit-text-stroke: 0.045em currentColor;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+[data-world="gate"] #contact h2 em {
+  font: inherit;
+  color: inherit;
+}
+
+/* Below the headline it matches the FAQ: bold Helvetica titles, light text */
+[data-world="gate"] #contact :is(a, p, input, textarea, button):not(footer p) {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  letter-spacing: 0;
+}
+[data-world="gate"] #contact button {
+  font-weight: 700;
+}
+[data-world="gate"] #contact a[href^="mailto:"] {
+  font-family: "Reenie Beanie", cursive;
+  font-size: clamp(1rem, 5.8vw, 2.75rem);
+  line-height: 1.1;
+}
+[data-world="gate"] #contact a[href^="mailto:"]:not(:hover, :focus-visible) {
+  color: rgb(var(--ink));
+}
+[data-world="gate"] #contact :is(label, a[target="_blank"] > span) {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: rgb(var(--ink));
+}
+[data-world="gate"] #contact label span {
+  font-weight: 300;
+  color: rgb(var(--muted));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pencil,
+  .puppet-sway {
+    animation: none;
+  }
+  .print,
+  .service-ring path {
+    transition: none;
+  }
+}

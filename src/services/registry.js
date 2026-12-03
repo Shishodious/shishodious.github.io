@@ -27,10 +27,9 @@ const VideoFeature = lazy(() => import("../chapters/VideoFeature"));
 
 const contact = { id: "contact", nav: "Contact", component: Contact };
 
-// The Video world is a numbered deck: hero 01, about 02, skills 03, then one
-// panel per row of vertical reels and one per wide edit, so the numbers after
-// that follow the data in ./video.js.
-const panelNumber = (n) => String(n).padStart(2, "0");
+// The Video world is a numbered deck whose counters match the nav: hero 00,
+// about 01, skills 02, the work panels 03.1, 03.2 ... (one per row of vertical
+// reels and one per wide edit, following ./video.js), then contact 04.
 const videoWork = [
   ...video.reelPanels.map((panel) => ({ component: ReelPanel, props: panel })),
   ...video.work.edits.map((item, i) => ({
@@ -41,7 +40,7 @@ const videoWork = [
   ...chapter,
   id: i === 0 ? "work" : `work-${i + 1}`,
   nav: i === 0 ? "Work" : undefined,
-  props: { ...chapter.props, index: panelNumber(4 + i) },
+  props: { ...chapter.props, index: `03.${i + 1}` },
 }));
 
 /**
@@ -59,10 +58,10 @@ export const services = [
     ...catalogEntry("video"),
     chapters: [
       { id: "home", eager: true, component: VideoHero, props: { hero: video.hero } },
-      { id: "about", nav: "About", component: VideoAbout, props: { ...video.about, index: "02" } },
-      { id: "skills", nav: "Skills", component: VideoSkills, props: { ...video.skills, index: "03" } },
+      { id: "about", nav: "About", component: VideoAbout, props: { ...video.about, index: "01" } },
+      { id: "skills", nav: "Skills", component: VideoSkills, props: { ...video.skills, index: "02" } },
       ...videoWork,
-      { ...contact, props: { index: panelNumber(4 + videoWork.length) } },
+      { ...contact, props: { index: "04" } },
     ],
   },
   {

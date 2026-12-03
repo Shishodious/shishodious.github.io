@@ -430,9 +430,9 @@ const ProjectGrid = ({ projects, eyebrow }) => {
             href="https://github.com/Shishodious"
             target="_blank"
             rel="noreferrer"
-            className="u-link font-mono text-xs tracking-[0.25em] uppercase text-muted hover:text-ink transition-colors duration-300"
+            className="inline-flex min-h-[44px] items-center font-mono text-xs tracking-[0.25em] uppercase text-muted hover:text-ink transition-colors duration-300 outline-none focus-visible:text-ink focus-visible:ring-1 focus-visible:ring-accent"
           >
-            More on GitHub ↗
+            <span className="u-link">More on GitHub ↗</span>
           </a>
         </div>
       </div>

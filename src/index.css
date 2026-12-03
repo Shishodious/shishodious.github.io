@@ -1,6 +1,15 @@
 /* src/index.css */
 
-@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Quicksand:wght@400..700&family=Space+Grotesk:wght@300..700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:ital,wght@0,300..700;1,300..700&display=swap');
+/* Google Fonts load from a <link> in index.html, not @import: an import
+   here waits for this whole stylesheet before the font CSS even starts. */
+
+/* Quicksand's stand-in while it loads: Arial scaled per weight to Quicksand's
+   measured widths, so headlines wrap the same before and after the swap
+   (otherwise the Video hero's story re-wraps and the page jumps). */
+@font-face { font-family: "Quicksand Fallback"; src: local("Arial"), local("ArialMT"); font-weight: 400; size-adjust: 104%; ascent-override: 96%; descent-override: 24%; line-gap-override: 0%; }
+@font-face { font-family: "Quicksand Fallback"; src: local("Arial"), local("ArialMT"); font-weight: 500; size-adjust: 105.7%; ascent-override: 94.6%; descent-override: 23.7%; line-gap-override: 0%; }
+@font-face { font-family: "Quicksand Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600; size-adjust: 99.6%; ascent-override: 100.4%; descent-override: 25.1%; line-gap-override: 0%; }
+@font-face { font-family: "Quicksand Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 700; size-adjust: 101.3%; ascent-override: 98.7%; descent-override: 24.7%; line-gap-override: 0%; }
 
 /* Bootzy TM — display face for the chooser's top labels */
 @font-face {
@@ -119,7 +128,9 @@ body {
   transition: transform 0.45s cubic-bezier(0.77, 0, 0.18, 1);
 }
 .u-link:hover::after,
-.u-link.is-active::after {
+.u-link.is-active::after,
+a:hover > .u-link::after,
+a:focus-visible > .u-link::after {
   transform: scaleX(1);
   transform-origin: left;
 }

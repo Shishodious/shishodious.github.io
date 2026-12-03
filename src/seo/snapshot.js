@@ -107,7 +107,11 @@ const homePage = {
 <p>${esc(home.statement)}</p>
 <section><h2>What can I do for you?</h2>${list(
     services.map((s) => `${link(`/${s.slug}`, s.name)}: ${esc(s.tagline)}`),
-  )}</section>`),
+  )}</section>
+<section><h2>Fair questions</h2>${home.faq
+    .filter((item) => !item.service || shown(item.service))
+    .map((item) => `<h3>${esc(item.q)}</h3><p>${esc(item.a)}</p>`)
+    .join("")}</section>`),
 };
 
 const pageFor = {

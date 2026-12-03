@@ -81,7 +81,7 @@ const VideoHero = ({ hero }) => {
       data-tone="paper"
       className="relative flex min-h-[100svh] flex-col items-center justify-center overflow-hidden bg-bg px-6 pb-24 pt-28 text-center text-ink md:px-12"
     >
-      <PanelNumber index="01" />
+      <PanelNumber index="00" />
 
       <div className="flex flex-wrap items-end justify-center gap-x-[0.5em] gap-y-4 font-quicksand text-[clamp(1.25rem,2vw,2rem)] font-bold tracking-[-0.01em]">
         <h1 data-hello className="pb-[0.15em] [text-wrap:balance]">
@@ -96,10 +96,17 @@ const VideoHero = ({ hero }) => {
         />
       </div>
 
-      <p className="mt-[clamp(1.5rem,5svh,3.5rem)] max-w-[24ch] font-quicksand text-[clamp(1.5rem,min(2.7vw,4.6svh),2.9rem)] font-bold leading-[1.95] tracking-[-0.01em] md:max-w-[34ch]">
+      <p className="mt-[clamp(1.5rem,5svh,3.5rem)] max-w-[14.75em] text-[clamp(1.5rem,min(2.7vw,4.6svh),2.9rem)] leading-[1.95] md:max-w-[22.5em]">
         {hero.story.map((bit, i) => (
           <Fragment key={i}>
-            {typeof bit === "string" ? <span data-bit>{bit}</span> : <Clip item={bit} playing={onScreen} />}{" "}
+            {typeof bit === "string" ? (
+              // The handwriting runs small, so it is scaled up on its own: the clips keep their size
+              <span data-bit className="font-pencil text-[1.5em] leading-none [-webkit-text-stroke:0.022em_currentColor]">
+                {bit}
+              </span>
+            ) : (
+              <Clip item={bit} playing={onScreen} />
+            )}{" "}
           </Fragment>
         ))}
       </p>

@@ -9,7 +9,7 @@ const Meta = ({ item }) => (
       <h3 className="font-grotesk font-light uppercase tracking-tight text-2xl md:text-3xl">{item.title}</h3>
       <p className="mt-1 text-sm text-muted">
         {item.client}
-        {item.year && ` · ${item.year}`} — {item.role}
+        {item.year && ` · ${item.year}`} · {item.role}
       </p>
     </div>
     <ul className="flex flex-wrap gap-2">

@@ -3,15 +3,16 @@ import { Outlet, useLocation } from "react-router-dom";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import NavBar from "../components/NavBar";
+import ContactButton from "../landing/ContactButton";
 import SocialLinks from "../components/SocialLinks";
+import PageMenu from "./PageMenu";
 import WorldTransition from "./WorldTransition";
 import { findService } from "../services/registry";
 
 gsap.registerPlugin(ScrollTrigger);
 
 /**
- * Shared shell around every page: grain, nav, socials and smooth scroll.
+ * Shared shell around every page: grain, page menu, socials and smooth scroll.
  * The current service's slug becomes data-world on <html>, which swaps the
  * colour channels every Tailwind token reads (src/worlds.css).
  */
@@ -52,7 +53,20 @@ const Layout = () => {
       {/* Film grain over everything */}
       <div className="grain" aria-hidden="true" />
 
-      <NavBar service={service} />
+      {/* First tab stop on every page */}
+      <a
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault();
+          document.getElementById("main")?.focus({ preventScroll: true });
+          window.__lenis ? window.__lenis.scrollTo("#main", { immediate: true }) : document.getElementById("main")?.scrollIntoView();
+        }}
+        className="fixed left-4 top-4 z-[100] -translate-y-[200%] rounded-full bg-ink px-5 py-3 font-mono text-[11px] uppercase tracking-[0.2em] text-bg transition-transform duration-300 focus-visible:translate-y-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      >
+        Skip to content
+      </a>
+      {pathname === "/" && <ContactButton />}
+      {service && <PageMenu service={service} />}
       {service && <SocialLinks />}
       <Outlet />
     </WorldTransition>

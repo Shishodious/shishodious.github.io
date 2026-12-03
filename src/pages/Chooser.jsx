@@ -8,6 +8,7 @@ import WorldLink from "../shell/WorldLink";
 import { setPageMeta } from "../services/meta";
 import { home } from "../services/catalog";
 import avatar from "../assets/avatar.webp";
+import avatar720 from "../assets/avatar-720.webp";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -28,7 +29,8 @@ const Hero = () => {
     const ctx = gsap.context(() => {
       gsap.from("[data-rise]", { yPercent: 110, duration: 1.2, ease: "power4.out", stagger: 0.09, delay: 0.1 });
       gsap.from("[data-fade]", { opacity: 0, y: 12, duration: 1, ease: "power3.out", stagger: 0.08, delay: 0.55 });
-      gsap.from("[data-portrait]", { opacity: 0, scale: 1.04, duration: 1.8, ease: "power3.out", clearProps: "transform" });
+      // A rise, not a fade: an image at opacity 0 isn't painted, which holds back LCP.
+      gsap.from("[data-portrait]", { yPercent: 6, scale: 1.04, duration: 1.8, ease: "power3.out", clearProps: "transform" });
     }, ref);
     return () => ctx.revert();
   }, []);
@@ -40,6 +42,11 @@ const Hero = () => {
       <img
         data-portrait
         src={avatar}
+        srcSet={`${avatar720} 720w, ${avatar} 1228w`}
+        sizes="(min-width: 1024px) 60vw, (min-width: 768px) min(88vw, 42rem), min(112vw, 32rem)"
+        // React 18 only passes the lowercase attribute through without a warning
+        // eslint-disable-next-line react/no-unknown-property
+        fetchpriority="high"
         alt="Priyanshu as a felt puppet, waving hello"
         width={1228}
         height={1049}
@@ -134,10 +141,9 @@ const Services = () => (
           <WorldLink
             to={`/${service.slug}`}
             draggable={false}
-            aria-label={`${service.name}: want to ${service.door}`}
             className="group grid grid-cols-[auto_1fr_auto] items-center gap-x-4 border-t border-ink/10 py-6 outline-none focus-visible:bg-ink/[0.03] md:gap-x-10 md:py-9"
           >
-            <span className="self-start pt-[0.7em] font-mono text-[11px] tabular-nums tracking-[0.2em] text-muted">
+            <span aria-hidden="true" className="self-start pt-[0.7em] font-mono text-[11px] tabular-nums tracking-[0.2em] text-muted">
               {pad(i + 1)}
             </span>
             <span className="min-w-0">
@@ -167,7 +173,7 @@ const Chooser = () => {
 
   return (
     <>
-      <main>
+      <main id="main" tabIndex={-1} className="outline-none">
         <Hero />
         <Statement />
         <Services />

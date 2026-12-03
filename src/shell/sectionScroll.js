@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const NAV_OFFSET = -70;
+// Nothing is fixed across the top of the page, so sections land flush with it.
+const NAV_OFFSET = 0;
 
 /**
  * Smooth-scrolls to a section by id. Sections mount lazily (LazySection) and
  * grow as the page passes them, so the target moves mid-trip — re-aim on
- * arrival until it actually lands under the nav.
+ * arrival until it actually lands.
  */
 export const scrollToSection = (id) => {
   const el = document.getElementById(id);

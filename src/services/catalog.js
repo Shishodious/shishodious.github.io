@@ -15,15 +15,51 @@ export const person = {
   },
 };
 
-// The home page's copy: the hero headline, one line per entry, and the
-// statement that reveals word by word on scroll.
+// The hero headline, as the blocks it's set in around the puppet.
+const poster = ["I create", "and edit.", "Your brand grows.", "Simple."];
+
+// The home page's copy. `marks` are phrases of the statement the red pencil
+// goes over; each has to appear in it word for word. A `faq` entry with a
+// `service` only shows while that service does.
 export const home = {
   title: "Priyanshu Shishodia — Video Editor, Designer & Developer",
   description:
     "Priyanshu Shishodia — video editing, content creation, brand websites and full-stack products, one person start to finish.",
-  headline: ["I create and edit.", "Your brand grows.", "Simple."],
+  poster,
+  headline: [`${poster[0]} ${poster[1]}`, poster[2], poster[3]],
   statement:
     "I edit videos that hold attention past the first second, build brand sites that feel like the brand, and ship products end to end. One person, start to finish.",
+  marks: [
+    { text: "past the first second", mark: "underline" },
+    { text: "feel like the brand", mark: "circle" },
+    { text: "end to end.", mark: "underline" },
+  ],
+  faq: [
+    {
+      q: "Are you taking work?",
+      a: "Yes. Freelance edits, collabs and full-time roles, on-site or remote.",
+    },
+    {
+      q: "What do you cut in?",
+      a: "CapCut, DaVinci Resolve, After Effects and Premiere Pro.",
+      service: "video",
+    },
+    {
+      q: "Can my team edit the site after?",
+      a: "Yes. It comes wired to a CMS your team can edit, plus a walkthrough at handover.",
+      service: "brand",
+    },
+    {
+      q: "Will people find it?",
+      a: "SEO and AEO are part of the build, from the first line of code to the reports after launch. I don't promise rankings.",
+      service: "brand",
+    },
+    {
+      q: "Have you shipped a real product?",
+      a: "Momentum, an AI marketing engine built at Hypeliv. A plain-language brief goes in, finished posts come out and publish themselves.",
+      service: "apps",
+    },
+  ],
 };
 
 /**

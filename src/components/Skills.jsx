@@ -6,6 +6,8 @@ const Skills = ({ groups }) => {
   const sectionRef = useRef(null);
 
   useEffect(() => {
+    // Reduced motion: everything starts (and stays) in its final place.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
@@ -85,7 +87,7 @@ const Skills = ({ groups }) => {
 
         {/* Tail note */}
         <p className="skill-row mt-10 font-mono text-[11px] tracking-[0.25em] text-muted uppercase text-right">
-          — and always learning more
+          + always learning more
         </p>
       </div>
     </section>

@@ -17,9 +17,9 @@ const Card = ({ study, index, total }) => (
     </div>
 
     <div className="flex flex-col">
-      <div className="flex items-baseline justify-between font-mono text-[11px] tracking-[0.25em] uppercase text-muted">
-        <span>{study.context}</span>
-        <span className="tabular-nums">
+      <div className="flex items-baseline justify-between gap-6 font-mono text-[11px] tracking-[0.25em] uppercase text-muted">
+        <span className="min-w-0">{study.context}</span>
+        <span className="shrink-0 whitespace-nowrap tabular-nums">
           <span className="text-ink">{pad(index + 1)}</span> / {pad(total)}
         </span>
       </div>

@@ -32,6 +32,8 @@ const Home = () => {
   const marqueeRef = useRef(null);
 
   useEffect(() => {
+    // Reduced motion: everything starts (and stays) in its final place.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
     tl.fromTo(
@@ -98,7 +100,7 @@ const Home = () => {
           </div>
           <p className="font-mono text-sm md:text-base text-muted tracking-wide">
             Hi, I&apos;m{" "}
-            <span className="text-ink">Priyanshu Shishodia</span> — full-stack
+            <span className="text-ink">Priyanshu Shishodia</span>, full-stack
             developer.
           </p>
         </div>
@@ -164,9 +166,9 @@ const Home = () => {
           <Lean tilt={4}>
             <Link
               to="contact"
-              className="u-link cursor-pointer font-mono text-sm tracking-[0.15em] text-ink uppercase"
+              className="inline-flex min-h-[44px] items-center cursor-pointer font-mono text-sm tracking-[0.15em] text-ink uppercase outline-none focus-visible:ring-1 focus-visible:ring-accent"
             >
-              Get in touch
+              <span className="u-link">Get in touch</span>
             </Link>
           </Lean>
         </div>

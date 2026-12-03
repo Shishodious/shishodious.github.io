@@ -36,7 +36,7 @@ export const process = [
   },
   {
     title: "Design",
-    body: "Key pages designed at real sizes, phone first, with real copy instead of lorem ipsum.",
+    body: "Key pages designed at real sizes, phone first, with the real copy in place from day one.",
     yields: ["Page designs", "Responsive layouts", "Clickable prototype"],
   },
   {

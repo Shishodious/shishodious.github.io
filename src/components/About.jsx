@@ -12,6 +12,8 @@ const About = () => {
   const sectionRef = useRef(null);
 
   useEffect(() => {
+    // Reduced motion: everything starts (and stays) in its final place.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
@@ -59,7 +61,7 @@ const About = () => {
           style={{ fontSize: "clamp(1.75rem, 4.2vw, 3.5rem)" }}
         >
           I engineer web products{" "}
-          <em className="font-fraunces italic text-accent">end to end</em> —
+          <em className="font-fraunces italic text-accent">end to end</em>,
           from system design to the{" "}
           <em className="font-fraunces italic text-accent">last pixel</em>.
         </h2>
@@ -72,13 +74,13 @@ const About = () => {
               graduate,
               currently engineering backend services for an AI-powered
               creator-analytics platform at{" "}
-              <span className="text-ink">Hypeliv</span> — NestJS services,
+              <span className="text-ink">Hypeliv</span>: NestJS services,
               queue-driven jobs with BullMQ, PostgreSQL, and AWS
               infrastructure running in production.
             </p>
             <p className="mt-6 text-muted text-base md:text-lg leading-[1.9] font-light">
               I build <span className="text-ink">with</span> AI as much as I
-              build <span className="text-ink">on</span> it — models sit in my
+              build <span className="text-ink">on</span> it. Models sit in my
               daily loop for scaffolding, review, and the tedious middle of a
               build. It&apos;s less a skill I list than the reason I ship at
               the pace I do.
@@ -97,7 +99,7 @@ const About = () => {
             </p>
             <p className="mt-6 text-muted text-base md:text-lg leading-[1.9] font-light">
               Off the keyboard, I captain my college football team and have
-              played at district level — I&apos;m used to owning the result,
+              played at district level. I&apos;m used to owning the result,
               not just my position.
             </p>
           </div>
