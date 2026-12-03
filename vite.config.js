@@ -1,4 +1,4 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { createServer, defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
@@ -12,7 +12,7 @@ const setTag = (html, tag, key, attr, value) =>
     (_, open, close) => `${open}${escapeAttr(value)}${close}`,
   );
 
-const renderPage = (template, page, siteUrl) => {
+const renderPage = (template, page, siteUrl, headExtra = '') => {
   const canonical = `${siteUrl}${page.path}`;
   let html = template.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeAttr(page.title)}</title>`);
   html = setTag(html, 'meta', 'name="description"', 'content', page.description);
@@ -23,7 +23,7 @@ const renderPage = (template, page, siteUrl) => {
   html = setTag(html, 'meta', 'name="twitter:title"', 'content', page.title);
   html = setTag(html, 'meta', 'name="twitter:description"', 'content', page.description);
   const jsonLd = JSON.stringify(page.jsonLd).replace(/</g, '\\u003c');
-  html = html.replace('</head>', `<script type="application/ld+json">${jsonLd}</script>\n  </head>`);
+  html = html.replace('</head>', `${headExtra}<script type="application/ld+json">${jsonLd}</script>\n  </head>`);
   return html.replace('<div id="root"></div>', `<div id="root"><div data-prerender>${page.html}</div></div>`);
 };
 
@@ -59,9 +59,20 @@ const prerender = () => {
       });
       try {
         const { pages, SITE_URL } = await server.ssrLoadModule('/src/seo/snapshot.js');
+        // The home hero's puppet is its LCP image, but the app only creates the
+        // <img> after the JS runs: preload it so the fetch starts with the HTML.
+        // srcset and sizes match the <img> in src/landing/Hero.jsx.
+        const assets = await readdir(resolve(outDir, 'assets'));
+        const big = assets.find((f) => /^avatar-(?!720-)[\w-]+\.webp$/.test(f));
+        const small = assets.find((f) => /^avatar-720-[\w-]+\.webp$/.test(f));
+        const homePreload =
+          big && small
+            ? `<link rel="preload" as="image" href="/assets/${big}" imagesrcset="/assets/${small} 720w, /assets/${big} 1228w" imagesizes="(min-width: 1024px) 52vw, min(100vw, 34rem)" fetchpriority="high" />\n    `
+            : '';
         for (const page of pages) {
           const file = page.path === '/' ? 'index.html' : `${page.path.slice(1)}.html`;
-          await writeFile(resolve(outDir, file), renderPage(template, page, SITE_URL));
+          const headExtra = page.path === '/' ? homePreload : '';
+          await writeFile(resolve(outDir, file), renderPage(template, page, SITE_URL, headExtra));
         }
         // The sitemap lists exactly the pages just written, so a service
         // hidden with VITE_SHOW_* drops out of it too.
@@ -84,4 +95,6 @@ const prerender = () => {
 export default defineConfig({
   plugins: [react(), prerender()],
   assetsInclude: ['**/*.glb'],
+  // Listen on the local network too, so a phone on the same Wi-Fi can open the site.
+  server: { host: true },
 });

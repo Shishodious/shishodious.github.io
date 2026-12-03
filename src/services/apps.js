@@ -21,14 +21,14 @@ export const capabilities = [
     title: "Full-Stack Web Apps",
     icon: HiOutlineSquare3Stack3D,
     description:
-      "Complete products — React and Next.js frontends backed by Node or NestJS APIs, taken from first commit to production.",
+      "Complete products: React and Next.js frontends backed by Node or NestJS APIs, taken from first commit to production.",
   },
   {
     id: "02",
     title: "AI-Integrated Products",
     icon: HiOutlineSparkles,
     description:
-      "Language and vision models wired into real product surfaces — multimodal pipelines, embeddings and vector search, structured extraction from messy input, and queue-driven processing built for production volume.",
+      "Language and vision models wired into real product surfaces: multimodal pipelines, embeddings and vector search, structured extraction from messy input, and queue-driven processing built for production volume.",
   },
   {
     id: "03",
@@ -42,14 +42,14 @@ export const capabilities = [
     title: "Realtime Applications",
     icon: HiOutlineSignal,
     description:
-      "Live chat, tracking, and notifications over WebSockets — engineered for concurrent users, not demos.",
+      "Live chat, tracking, and notifications over WebSockets, engineered for concurrent users, not demos.",
   },
   {
     id: "05",
     title: "Automation & Scraping",
     icon: HiOutlineGlobeAlt,
     description:
-      "Structured data extraction at scale — rate-limited, retry-safe crawlers exposed through clean APIs.",
+      "Structured data extraction at scale: rate-limited, retry-safe crawlers exposed through clean APIs.",
   },
 ];
 
@@ -86,7 +86,7 @@ export const stack = [
 export const experience = [
   {
     company: "Hypeliv",
-    role: "Software Engineer — Current",
+    role: "Software Engineer · Current",
     summary:
       "Engineered and delivered a production website for a US-based client using React with a headless CMS backend.",
     points: [
@@ -115,7 +115,7 @@ export const projects = [
     src: momentum,
     title: "Momentum",
     description:
-      "AI marketing engine built at Hypeliv — turns a plain-language brief into on-brand images, short-form reels, UGC presenter videos, and carousels, then schedules and auto-publishes them straight to Instagram, LinkedIn, YouTube, and TikTok. NestJS backend spanning ~55 modules with BullMQ workers, a multi-provider model layer (Anthropic, Google GenAI, ElevenLabs) behind per-provider spend tracking, and a Next.js 16 admin surface for brand context, planning, and publishing.",
+      "AI marketing engine built at Hypeliv. It turns a plain-language brief into on-brand images, short-form reels, UGC presenter videos, and carousels, then schedules and auto-publishes them straight to Instagram, LinkedIn, YouTube, and TikTok. NestJS backend spanning ~55 modules with BullMQ workers, a multi-provider model layer (Anthropic, Google GenAI, ElevenLabs) behind per-provider spend tracking, and a Next.js 16 admin surface for brand context, planning, and publishing.",
     tags: ["Next.js", "NestJS", "Drizzle", "PostgreSQL", "BullMQ", "Anthropic", "Google GenAI"],
     demoLink: "https://momentum.hypeliv.com",
     codeLink: null,
@@ -125,7 +125,7 @@ export const projects = [
     src: creatorvision,
     title: "Creator Vision",
     description:
-      "AI brand-detection and creator-analytics platform built at Hypeliv — a multi-signal pipeline (Gemini vision, audio transcription, on-screen OCR) that finds brands inside TikTok and YouTube videos and rolls detections into earned-media-value reports. BullMQ-driven processing across 46 backend modules.",
+      "AI brand-detection and creator-analytics platform built at Hypeliv: a multi-signal pipeline (Gemini vision, audio transcription, on-screen OCR) that finds brands inside TikTok and YouTube videos and rolls detections into earned-media-value reports. BullMQ-driven processing across 46 backend modules.",
     tags: ["NestJS", "BullMQ", "PostgreSQL", "pgvector", "Google AI", "AWS"],
     demoLink: null,
     codeLink: null,
@@ -135,7 +135,7 @@ export const projects = [
     src: autocrawler,
     title: "AutoCrawler",
     description:
-      "Web scraping and automation tool — structured data extraction at scale with rate limiting, retries, and a UI to configure crawls and inspect results.",
+      "Web scraping and automation tool: structured data extraction at scale with rate limiting, retries, and a UI to configure crawls and inspect results.",
     tags: ["Node.js", "Puppeteer", "REST API"],
     demoLink: "https://auto-crawler.vercel.app",
     codeLink: "https://github.com/Shishodious/AutoCrawler",
@@ -155,7 +155,7 @@ export const projects = [
     src: videotube,
     title: "VideoTube",
     description:
-      "Full-stack video-sharing platform (YouTube clone) — users register, upload videos to Cloudinary with auto-thumbnails, then watch, search, like, comment, subscribe, and build playlists. Monorepo with an Express/MongoDB REST API and a React 19 SPA, secured by JWT access/refresh tokens.",
+      "Full-stack video-sharing platform (YouTube clone). Users register, upload videos to Cloudinary with auto-thumbnails, then watch, search, like, comment, subscribe, and build playlists. Monorepo with an Express/MongoDB REST API and a React 19 SPA, secured by JWT access/refresh tokens.",
     tags: ["React", "Node.js", "Express", "MongoDB", "Cloudinary", "JWT"],
     demoLink: "https://video-tube-server-blush.vercel.app/",
     codeLink: "https://github.com/Shishodious/VideoTube",
@@ -165,7 +165,7 @@ export const projects = [
     src: oversocs,
     title: "Oversocs",
     description:
-      "E-commerce for exclusive socks — filtered product listings serving 500+ daily visitors, secure auth with cart and checkout, GSAP and Framer Motion micro-interactions.",
+      "E-commerce for exclusive socks: filtered product listings serving 500+ daily visitors, secure auth with cart and checkout, GSAP and Framer Motion micro-interactions.",
     tags: ["React", "Node.js", "GSAP", "Framer Motion"],
     demoLink: "https://oversocs-d86z.vercel.app/",
     codeLink: "https://github.com/Shishodious/OVERSOCS",
@@ -175,7 +175,7 @@ export const projects = [
     src: uber,
     title: "Uber Clone",
     description:
-      "Full-stack ride-booking platform — live trip tracking over WebSockets for rider and driver roles, Google Maps routing with fare calculation, JWT-protected routes throughout.",
+      "Full-stack ride-booking platform: live trip tracking over WebSockets for rider and driver roles, Google Maps routing with fare calculation, JWT-protected routes throughout.",
     tags: ["React", "Maps API", "WebSockets", "JWT"],
     demoLink: "https://uber-zeta-woad.vercel.app/",
     codeLink: "https://github.com/Shishodious/UBER",
@@ -191,7 +191,7 @@ export const caseStudies = [
     title: "Momentum",
     context: "AI marketing engine · built at Hypeliv",
     summary:
-      "A plain-language brief goes in; on-brand images, short-form reels, UGC presenter videos and carousels come out — then get scheduled and auto-published.",
+      "A plain-language brief goes in; on-brand images, short-form reels, UGC presenter videos and carousels come out, then get scheduled and auto-published.",
     facts: [
       { value: "~55", label: "backend modules" },
       { value: "4", label: "platforms auto-published" },

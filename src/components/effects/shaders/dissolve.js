@@ -3,8 +3,14 @@ import { createQuad, NOISE } from "./gl";
 // A veil that burns across the screen along a noise edge, rising from the
 // bottom, with a thin accent-coloured ember line at the burn front.
 // progress 0 = clear, 1 = fully covered.
+// Phones run mediump at 16 bits, where the noise hash overflows and the burn
+// edge falls apart, so this asks for highp (what desktops use anyway).
 const FRAGMENT = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
 precision mediump float;
+#endif
 uniform vec2 uRes;
 uniform float uProgress;
 uniform float uSeed;
@@ -14,7 +20,8 @@ ${NOISE}
 
 void main() {
   vec2 uv = gl_FragCoord.xy / uRes;
-  vec2 p = vec2(uv.x * uRes.x / uRes.y, uv.y) * 2.6;
+  // Sized by the shorter side, so a portrait screen gets as ragged an edge
+  vec2 p = gl_FragCoord.xy / min(uRes.x, uRes.y) * 2.6;
 
   // Lower values burn first: noise, biased so the veil climbs from the bottom.
   float v = fbm(p + uSeed) * 0.55 + uv.y * 0.45;

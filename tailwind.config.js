@@ -16,10 +16,11 @@ module.exports = {
       },
       fontFamily: {
         grotesk: ['"Space Grotesk"', "sans-serif"],
-        quicksand: ["Quicksand", "sans-serif"],
+        quicksand: ["Quicksand", '"Quicksand Fallback"', "sans-serif"],
         figtree: ["Figtree", "sans-serif"],
         fraunces: ["Fraunces", "serif"],
         mono: ['"JetBrains Mono"', "monospace"],
+        pencil: ['"Reenie Beanie"', "cursive"],
         display: ['"Bootzy TM"', "Impact", "sans-serif"],
         helvetica: ['"Helvetica Neue"', "Helvetica", "Arial", "sans-serif"],
       },

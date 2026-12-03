@@ -30,13 +30,13 @@ const ServiceSwitcher = ({ service }) => {
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-haspopup="true"
-        className="flex items-center gap-2.5 pl-3.5 pr-3 py-2 rounded-full border border-line bg-bg/30 backdrop-blur-md font-mono text-[11px] tracking-[0.2em] uppercase whitespace-nowrap text-ink hover:border-ink/25 transition-colors duration-300 outline-none focus-visible:ring-1 focus-visible:ring-accent/60"
+        className="flex items-center gap-2.5 pl-3.5 pr-3 py-2 rounded-full border border-line bg-bg/30 backdrop-blur-md font-mono text-[11px] tracking-[0.2em] uppercase whitespace-nowrap group text-ink hover:border-ink hover:bg-ink hover:text-bg transition-colors duration-300 outline-none focus-visible:ring-1 focus-visible:ring-accent/60"
       >
         <span className="w-1.5 h-1.5 rounded-full bg-accent" aria-hidden="true" />
         {service.word}
         <HiChevronDown
           size={14}
-          className={`text-muted transition-transform duration-300 ${open ? "rotate-180" : ""}`}
+          className={`text-muted transition-[transform,color] duration-300 group-hover:translate-y-0.5 group-hover:text-bg ${open ? "rotate-180" : ""}`}
         />
       </button>
 

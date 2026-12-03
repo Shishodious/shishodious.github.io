@@ -17,7 +17,7 @@ const FADE = "opacity 0.3s ease";
 const HIDDEN = { x: 0, w: 0, on: false, snap: true };
 
 const NavBar = ({ service }) => {
-  // Section links come from the current world's chapters; the gate has none.
+  // Section links come from the current world's chapters; the 404 page has none.
   const links = (service?.chapters ?? [])
     .filter((c) => c.nav)
     .map((c, i) => ({ id: i + 1, link: c.id, label: c.nav }));
@@ -88,10 +88,10 @@ const NavBar = ({ service }) => {
       }`}
     >
       {/* Logo */}
-      <WorldLink to="/" aria-label="All services" className="cursor-pointer group">
+      <WorldLink to="/" aria-label="Priyanshu, home" className="cursor-pointer group">
         <span className="font-grotesk font-semibold text-lg tracking-tight">
           Priyanshu
-          <span className="text-accent transition-colors duration-300 group-hover:text-ink">
+          <span className="inline-block text-accent transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:-translate-y-1.5 group-hover:scale-150">
             .
           </span>
         </span>
@@ -160,25 +160,13 @@ const NavBar = ({ service }) => {
             <a
               href="/Resume.pdf"
               download="Priyanshu-Shishodia-Resume.pdf"
-              className="px-5 py-2.5 font-mono text-[11px] tracking-[0.2em] uppercase border border-ink/20 rounded-full hover:border-accent hover:text-accent transition-colors duration-300"
+              className="block px-5 py-2.5 font-mono text-[11px] tracking-[0.2em] uppercase border border-ink/20 rounded-full hover:border-ink hover:bg-ink hover:text-bg transition-colors duration-300 outline-none focus-visible:ring-1 focus-visible:ring-accent/60"
             >
               Resume
             </a>
           </Lean>
         )}
       </nav>
-
-      {/* The gate has no section links, so contact gets its own way in */}
-      {!service && (
-        <Lean className="ml-auto mr-3 lg:mr-0">
-          <SectionLink
-            to="contact"
-            className="block px-4 lg:px-5 py-2 lg:py-2.5 rounded-full bg-accent text-bg font-mono text-[10px] lg:text-[11px] tracking-[0.2em] uppercase whitespace-nowrap transition-colors duration-300 hover:bg-ink outline-none focus-visible:ring-2 focus-visible:ring-ink/70"
-          >
-            Contact us
-          </SectionLink>
-        </Lean>
-      )}
 
       {/* Mobile menu toggle */}
       <button

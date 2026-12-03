@@ -1,5 +1,6 @@
 import { useEffect } from "react";
-import { Navigate, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
+import NotFound from "./NotFound";
 import LazySection from "../components/LazySection";
 import { findService, rememberService } from "../services/registry";
 import { setPageMeta } from "../services/meta";
@@ -15,10 +16,11 @@ const ServicePage = () => {
     setPageMeta({ title: service.name, description: service.tagline, path: `/${service.slug}` });
   }, [service]);
 
-  if (!service) return <Navigate to="/" replace />;
+  // An unknown slug, or a service hidden with VITE_SHOW_*, is a missing page.
+  if (!service) return <NotFound />;
 
   return (
-    <main key={service.slug}>
+    <main id="main" tabIndex={-1} key={service.slug} className="outline-none">
       {service.chapters.map(({ id, eager, component: Chapter, props }) =>
         eager ? (
           <Chapter key={id} service={service} {...props} />
