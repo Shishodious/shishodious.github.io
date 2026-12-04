@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import ContactButton from "../landing/ContactButton";
 import SocialLinks from "../components/SocialLinks";
+import BackHome from "./BackHome";
 import PageMenu from "./PageMenu";
 import WorldTransition from "./WorldTransition";
 import { findService } from "../services/registry";
@@ -66,8 +67,11 @@ const Layout = () => {
         Skip to content
       </a>
       {pathname === "/" && <ContactButton />}
+      {service && <BackHome />}
+      {service && <ContactButton besideMenu />}
       {service && <PageMenu service={service} />}
-      {service && <SocialLinks />}
+      {/* The social rail: not on the Video page */}
+      {service && service.slug !== "video" && <SocialLinks />}
       <Outlet />
     </WorldTransition>
   );

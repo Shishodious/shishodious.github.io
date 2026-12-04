@@ -39,7 +39,7 @@ export const hero = {
 export const about = {
   title: ["A little", "about me"],
   body: "Hi, I'm Priyanshu. I edit video that holds attention past the first second: clean cuts, considered colour, and pacing built around the story you're telling.",
-  reel: { ...clip("i-hate-creating-content", "I Hate Creating Content"), ratio: "16 / 9" },
+  reel: { ...clip("i-hate-creating-content", "I Hate Creating Content"), ratio: "16 / 9", length: "0:39" },
 };
 
 export const skills = {
@@ -62,11 +62,27 @@ export const skills = {
 // and the panel numbering on the page follows.
 export const reelPanels = [];
 
-// Landscape edits, one full-screen panel each, in this order. `ratio` is the
-// file's width / height so nothing gets cropped; `tone` is a set in worlds.css.
+// Landscape edits, together in the Work grid in this order (each opens in a
+// player). `ratio` is the file's width / height, so the player crops nothing.
 export const work = {
   title: "My work",
   edits: [
+    {
+      id: "carve-reel",
+      title: "Carve",
+      length: "0:13",
+      ratio: "16 / 9",
+      src: "/media/carve-reel.mp4",
+      poster: "/media/carve-reel.jpg",
+    },
+    {
+      id: "i-hate-creating-content",
+      title: "I Hate Creating Content",
+      length: "0:39",
+      ratio: "16 / 9",
+      src: "/media/i-hate-creating-content.mp4",
+      poster: "/media/i-hate-creating-content.jpg",
+    },
     {
       id: "akgec",
       title: "FC AKGEC",
@@ -85,13 +101,12 @@ export const work = {
       poster: "/media/office-thorfinn.jpg",
     },
     {
-      id: "gym-car-wheel",
-      title: "Gym × Car Wheel",
-      length: "0:08",
+      id: "almighty-push",
+      title: "Gym × Akatsuki",
+      length: "0:15",
       ratio: "16 / 9",
-      tone: "bone",
-      src: "/media/gym-car-wheel.mp4",
-      poster: "/media/gym-car-wheel.jpg",
+      src: "/media/almighty-push.mp4",
+      poster: "/media/almighty-push.jpg",
     },
     {
       id: "office-clones",
@@ -109,6 +124,15 @@ export const work = {
       tone: "bone",
       src: "/media/game-to-bike.mp4",
       poster: "/media/game-to-bike.jpg",
+    },
+    {
+      id: "gym-car-wheel",
+      title: "Gym × Car Wheel",
+      length: "0:08",
+      ratio: "16 / 9",
+      tone: "bone",
+      src: "/media/gym-car-wheel.mp4",
+      poster: "/media/gym-car-wheel.jpg",
     },
   ],
 };
