@@ -1,13 +1,11 @@
 import { useMemo, useRef } from "react";
 import { useWarp } from "../components/ui/use-warp";
 import { findService } from "../services/registry";
-import { hero, work } from "../services/video";
+import { work } from "../services/video";
 import Viewer from "./Viewer";
 
-// The hero of the Video page already has small silent loops of most edits.
-const previews = Object.fromEntries(
-  hero.story.filter((bit) => typeof bit === "object").map((clip) => [clip.id, clip.preview])
-);
+// A small silent copy of each whole edit (640px wide, in public/media/loops) plays on its print.
+const loop = (id) => `/media/loops/${id}.mp4`;
 
 // How each print lands on the table, repeating if there are more edits.
 const SPOTS = [
@@ -50,13 +48,13 @@ const Print = ({ edit, spot, side, onOpen, settled }) => (
 /**
  * Screen 4: the edits, dropped like prints over a title that stays put. They
  * are drawn in WebGL (the Video page's warp): they bend with the scroll and
- * grow in as they arrive, the ones with a short loop playing it. Each one opens
- * full size, with sound.
+ * grow in as they arrive, each playing its edit silently from the start whenever
+ * it comes on screen. Each one opens full size, with sound.
  */
 const Prints = () => {
   const viewer = useRef(null);
   // Stable, so the WebGL scene is built once.
-  const items = useMemo(() => work.edits.map((edit) => ({ src: edit.poster, video: previews[edit.id] })), []);
+  const items = useMemo(() => work.edits.map((edit) => ({ src: edit.poster, video: loop(edit.id) })), []);
   const { canvas, list, gl, settled } = useWarp(items);
 
   return (

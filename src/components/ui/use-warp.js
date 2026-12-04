@@ -93,7 +93,7 @@ export const reducedMotion = () => typeof window !== "undefined" && matchMedia("
 
 /**
  * items: [{ src, video? }], one per [data-picture] element in order. `src` is the still (shown first, and for good
- * with reduced motion); `video` loops muted on the plane while it's on screen. Pass `items` from useMemo: a new array
+ * with reduced motion); `video` loops muted on the plane while its card is on screen, from the start each time it comes back. Pass `items` from useMemo: a new array
  * rebuilds the scene. Returns the refs to put on the canvas and the list, whether WebGL works, and whether the page
  * has settled (text can give way while it scrolls).
  */
@@ -343,10 +343,13 @@ export function useWarp(items, warp = 1) {
     const watch = new IntersectionObserver(
       ([e]) => {
         onScreen = e.isIntersecting;
-        for (const c of cards) {
-          if (!c.video) continue;
-          if (onScreen) c.video.play().catch(() => {});
-          else c.video.pause();
+        // Off screen, every video stops; each starts again from the top when its card comes back (see tick).
+        if (!onScreen) {
+          for (const c of cards) {
+            if (!c.video) continue;
+            c.video.pause();
+            c.playing = false;
+          }
         }
         // Off screen, nothing is drawn: clear what the last frame left on the fixed canvas.
         if (!onScreen) {
@@ -392,6 +395,14 @@ export function useWarp(items, warp = 1) {
         const top = b.y - y;
         const seen = top < vh && top + b.h > 0;
         const reach = reduced ? 1 : clamp(Math.min(vh - top, top + b.h) / (vh * 0.55), 0, 1);
+        // Each video plays only while its own card is on screen, from the start every time the card comes back.
+        if (c.video && seen !== !!c.playing) {
+          c.playing = seen;
+          if (seen) {
+            c.video.currentTime = 0;
+            c.video.play().catch(() => {});
+          } else c.video.pause();
+        }
         if (!seen) {
           c.goal = 0;
           c.grow = reduced ? 1 : 0;
