@@ -23,24 +23,21 @@ const SeoAeo = lazy(() => import("../chapters/SeoAeo"));
 const VideoAbout = lazy(() => import("../chapters/VideoAbout"));
 const VideoSkills = lazy(() => import("../chapters/VideoSkills"));
 const ReelPanel = lazy(() => import("../chapters/ReelPanel"));
-const VideoFeature = lazy(() => import("../chapters/VideoFeature"));
+const VideoWork = lazy(() => import("../chapters/VideoWork"));
 
 const contact = { id: "contact", nav: "Contact", component: Contact };
 
 // The Video world is a numbered deck whose counters match the nav: hero 00,
-// about 01, skills 02, the work panels 03.1, 03.2 ... (one per row of vertical
-// reels and one per wide edit, following ./video.js), then contact 04.
+// skills 01, about 02, the work 03 (03.1, 03.2 ... when rows of vertical reels
+// come before the wide edits, following ./video.js), then contact 04.
 const videoWork = [
   ...video.reelPanels.map((panel) => ({ component: ReelPanel, props: panel })),
-  ...video.work.edits.map((item, i) => ({
-    component: VideoFeature,
-    props: { item, heading: i === 0 && !video.reelPanels.length ? video.work.title : undefined },
-  })),
-].map((chapter, i) => ({
+  { component: VideoWork, props: { title: video.work.title, edits: video.work.edits } },
+].map((chapter, i, all) => ({
   ...chapter,
   id: i === 0 ? "work" : `work-${i + 1}`,
   nav: i === 0 ? "Work" : undefined,
-  props: { ...chapter.props, index: `03.${i + 1}` },
+  props: { ...chapter.props, index: all.length === 1 ? "03" : `03.${i + 1}` },
 }));
 
 /**
@@ -58,8 +55,8 @@ export const services = [
     ...catalogEntry("video"),
     chapters: [
       { id: "home", eager: true, component: VideoHero, props: { hero: video.hero } },
-      { id: "about", nav: "About", component: VideoAbout, props: { ...video.about, index: "01" } },
-      { id: "skills", nav: "Skills", component: VideoSkills, props: { ...video.skills, index: "02" } },
+      { id: "skills", nav: "Skills", component: VideoSkills, props: { ...video.skills, index: "01" } },
+      { id: "about", nav: "About", component: VideoAbout, props: { ...video.about, index: "02" } },
       ...videoWork,
       { ...contact, props: { index: "04" } },
     ],

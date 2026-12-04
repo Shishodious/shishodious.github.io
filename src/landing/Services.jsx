@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { HiOutlineArrowUpRight } from "react-icons/hi2";
@@ -8,6 +8,11 @@ import Pencil from "./Pencil";
 import { reducedMotion } from "./motion";
 
 gsap.registerPlugin(ScrollTrigger);
+
+// three.js is heavy: it loads in its own chunk, after the page.
+const AsteroidBeltPlanet = lazy(() => import("../components/ui/asteroid-belt-planet"));
+// Drawn in the home page's two colours (the "gate" world): paper and ink. Stable, so the scene is built once.
+const PLANET = { ink: "#161616", background: "#f5f5f5", center: [0.5, 0.5], size: 0.9, stars: 0.35, grain: 0.6 };
 
 /** Screen 3: the question stays put while the services pull into focus. */
 const Services = () => {
@@ -38,15 +43,23 @@ const Services = () => {
       aria-labelledby="services-title"
       className="mx-auto grid max-w-[1600px] gap-12 px-6 py-[16svh] md:px-12 lg:grid-cols-12"
     >
-      <div className="lg:col-span-4">
-        <h2
-          id="services-title"
-          className="crayon pencil-bold max-w-[7em] font-pencil text-5xl uppercase leading-none text-accent md:text-7xl lg:sticky lg:top-[38svh]"
-        >
-          What can I do for you?
-        </h2>
+      <div className="lg:col-span-5">
+        {/* The question and its planet stay put together while the services scroll past */}
+        <div className="lg:sticky lg:top-[14svh]">
+          <h2
+            id="services-title"
+            className="crayon pencil-bold max-w-[7em] font-pencil text-5xl uppercase leading-none text-accent md:text-7xl lg:text-8xl"
+          >
+            What can I do for you?
+          </h2>
+          <div className="mt-6 h-[min(90vw,30rem)] lg:h-[min(56svh,38rem)]">
+            <Suspense fallback={null}>
+              <AsteroidBeltPlanet height="100%" params={PLANET} shatter={false} aria-label="A cratered planet with a belt of asteroids; drag a rock to throw it" />
+            </Suspense>
+          </div>
+        </div>
       </div>
-      <ul className="flex flex-col gap-14 lg:col-span-8 lg:gap-[16svh] lg:py-[20svh]">
+      <ul className="flex flex-col gap-14 lg:col-span-7 lg:gap-[16svh] lg:py-[20svh]">
         {visibleServices.map((service) => (
           <li key={service.slug} data-focus>
             <WorldLink to={`/${service.slug}`} draggable={false} className="group block w-fit max-w-full outline-none">

@@ -123,10 +123,10 @@ const pageFor = {
     ),
     html: body(`<h1>${esc(service.name)} by ${esc(person.name)}</h1>
 <p>${esc(video.hero.greeting)}. ${esc(video.hero.story.filter((bit) => typeof bit === "string").join(" "))}</p>
-<section><h2>${esc(video.about.title.join(" "))}</h2><p>${esc(video.about.body)}</p></section>
 <section><h2>${esc(video.skills.title.join(" "))}</h2>
 <h3>Tools</h3>${list(video.skills.tools.map(esc))}
 <h3>Editing styles</h3>${list(video.skills.styles.map(esc))}</section>
+<section><h2>${esc(video.about.title.join(" "))}</h2><p>${esc(video.about.body)}</p></section>
 <section><h2>${esc(video.work.title)}</h2>${list(
       video.work.edits.map((edit) => `${esc(edit.title)}${edit.length ? ` (${esc(edit.length)})` : ""}`),
     )}</section>`),

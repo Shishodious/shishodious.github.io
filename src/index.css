@@ -320,3 +320,12 @@ a:focus-visible > .u-link::after {
     scroll-behavior: auto;
   }
 }
+
+/* The Video work player opening: rises and sharpens in, once. */
+@keyframes lightbox-in {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+}
+.lightbox-in { animation: lightbox-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@media (prefers-reduced-motion: reduce) {
+  .lightbox-in { animation: none; }
+}

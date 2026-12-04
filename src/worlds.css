@@ -69,10 +69,6 @@
   --accent: 200 36 32;
 }
 
-/* The social rail floats over those light panels too, so it stays dark here */
-[data-world="video"] aside .lg-surface {
-  background: rgb(var(--elev) / 0.88);
-}
 
 /* Brand Websites — light paper, ink black, A24 red */
 [data-world="brand"] {
