@@ -54,7 +54,7 @@ const Services = () => {
           </h2>
           <div className="mt-6 h-[min(90vw,30rem)] lg:h-[min(56svh,38rem)]">
             <Suspense fallback={null}>
-              <AsteroidBeltPlanet height="100%" params={PLANET} shatter={false} aria-label="A cratered planet with a belt of asteroids; drag a rock to throw it" />
+              <AsteroidBeltPlanet height="100%" params={PLANET} shatter={false} aria-label="A cratered planet with a belt of asteroids; drag to rotate it, or drag a rock to throw it" />
             </Suspense>
           </div>
         </div>

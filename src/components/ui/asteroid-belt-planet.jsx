@@ -97,12 +97,20 @@ function frameCenter(center, width, height, size) {
   else x = 0.5;
   return [x, center[1]];
 }
-const FLING_MAX = 60;
-const TILT_SWING = 16;
-function dragStep(dx, dy, fling, tiltOffset) {
-  const f = Number.isFinite(dx) ? fling + dx * 0.35 : fling;
-  const t = Number.isFinite(dy) ? tiltOffset + dy * 0.09 : tiltOffset;
-  return [Math.max(-FLING_MAX, Math.min(FLING_MAX, f)), Math.max(-TILT_SWING, Math.min(TILT_SWING, t))];
+const TURN_PER_PX = 0.008;
+// Trackball turn: both axes are the viewer's own, so there is no limit in any direction.
+function turnOrbit(orbit, dx, dy) {
+  const len = Math.hypot(dx, dy);
+  if (!len) return;
+  const axis = new THREE.Vector3(-dy / len, -dx / len, 0);
+  orbit.multiply(new THREE.Quaternion().setFromAxisAngle(axis, len * TURN_PER_PX)).normalize();
+}
+// Turns the planet itself so its surface follows the pointer, as seen from the camera.
+function turnPlanet(turn, view, dx, dy) {
+  const len = Math.hypot(dx, dy);
+  if (!len) return;
+  const axis = new THREE.Vector3(dy / len, dx / len, 0).applyQuaternion(view);
+  turn.premultiply(new THREE.Quaternion().setFromAxisAngle(axis, len * TURN_PER_PX)).normalize();
 }
 const STIPPLES = ["dither", "halftone", "none"];
 function sanitize(p) {
@@ -1281,7 +1289,7 @@ function buildScene(renderer, P, paramsRef) {
     if (!c.front) return null;
     return { x: c.x, y: c.y, r: free.pick.s * 1.25 * c.ppu };
   };
-  const render = ({ time, width, height, dpr, par, quality, tiltOffset }) => {
+  const render = ({ time, width, height, dpr, par, quality, orbit, turn }) => {
     const p = paramsRef.current;
     const sceneScale = Math.min(dpr, 1.5) / dpr * quality;
     const sw = Math.max(1, Math.round(width * sceneScale));
@@ -1291,14 +1299,17 @@ function buildScene(renderer, P, paramsRef) {
     shared.uLight.value.set(Math.cos(la) * 0.9, Math.sin(la) * 0.9, p.lightFront).normalize();
     shared.uTime.value = time;
     shared.uOmega.value = ORBIT_K;
-    const tilt = Math.max(2, Math.min(80, p.tilt + tiltOffset));
+    const tilt = p.tilt;
     belt.rotation.set(tilt * Math.PI / 180, 0, p.roll * Math.PI / 180, "ZXY");
     belt.updateMatrixWorld();
     beltN.set(0, 1, 0).applyQuaternion(belt.quaternion);
     planetMat.uniforms.uBeltN.value.copy(beltN);
     planetMat.uniforms.uRelief.value = p.relief;
     planetMat.uniforms.uBeltShadow.value = p.beltShadow;
-    planet.rotation.y = time * 0.018 * p.spin;
+    // `turn` is in world space, so convert it into the tilted parent's frame, then add the idle spin.
+    const frameQ = planet.parent.getWorldQuaternion(new THREE.Quaternion());
+    planet.quaternion.copy(frameQ).invert().multiply(turn).multiply(frameQ)
+      .multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), time * 0.018 * p.spin));
     planet.updateMatrixWorld(true);
     planetMat.uniforms.uRot.value.setFromMatrix4(planet.matrixWorld);
     for (const m of hazeMats) m.uniforms.uHaze.value = p.haze;
@@ -1311,7 +1322,8 @@ function buildScene(renderer, P, paramsRef) {
     const dist = cameraDistance(width, height, p.size, P.beltOuter, FOV);
     const yaw = par[0] * 0.13;
     const pitch = par[1] * 0.08;
-    camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist);
+    camera.position.set(Math.sin(yaw) * Math.cos(pitch) * dist, Math.sin(pitch) * dist, Math.cos(yaw) * Math.cos(pitch) * dist).applyQuaternion(orbit);
+    camera.up.set(0, 1, 0).applyQuaternion(orbit);
     camera.lookAt(0, 0, 0);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
@@ -1337,8 +1349,15 @@ function buildScene(renderer, P, paramsRef) {
     u.uBg.value.set(br, bg, bb);
     renderer.render(postScene, orthoCam);
   };
+  // The planet has radius 1 at the origin.
+  const onPlanet = (x, y, w, h) => {
+    const c = toScreen(new THREE.Vector3(), w, h);
+    return Math.hypot(c.x - x, c.y - y) <= c.ppu;
+  };
   return {
     render,
+    view: camera.quaternion,
+    onPlanet,
     grab,
     drag,
     release,
@@ -1427,12 +1446,18 @@ function AsteroidBeltPlanet({
     let par = [0, 0];
     let target = null;
     let lastPointer = -Infinity;
-    let fling = 0;
-    let tiltOffset = 0;
+    const orbit = new THREE.Quaternion();
+    const turn = new THREE.Quaternion();
+    let spin = [0, 0];
+    let onGlobe = false;
+    const rotate = (dx, dy) => {
+      if (onGlobe) turnPlanet(turn, built.view, dx, dy);
+      else turnOrbit(orbit, dx, dy);
+    };
     let drag = null;
     const broken = /* @__PURE__ */ new Map();
     const draw = () => {
-      built.render({ time: timeRef.current ?? time, width, height: height2, dpr, par, quality, tiltOffset });
+      built.render({ time: timeRef.current ?? time, width, height: height2, dpr, par, quality, orbit, turn });
     };
     repaintRef.current = () => {
       if (still) draw();
@@ -1451,9 +1476,13 @@ function AsteroidBeltPlanet({
           built.drag(e.clientX - r.left, e.clientY - r.top, cssW, cssH, (now - drag.t) / 1e3);
           drag.t = now;
         } else {
-          const step = dragStep(e.clientX - drag.x, e.clientY - drag.y, fling, tiltOffset);
-          fling = step[0];
-          tiltOffset = step[1];
+          const dx = e.clientX - drag.x;
+          const dy = e.clientY - drag.y;
+          const now = performance.now();
+          const secs = Math.max((now - drag.t) / 1e3, 1 / 120);
+          rotate(dx, dy);
+          spin = [dx / secs, dy / secs];
+          drag.t = now;
         }
         drag.x = e.clientX;
         drag.y = e.clientY;
@@ -1474,12 +1503,16 @@ function AsteroidBeltPlanet({
       const r = root.getBoundingClientRect();
       const rock = built.grab(e.clientX - r.left, e.clientY - r.top, cssW, cssH);
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, rock, t: performance.now() };
+      spin = [0, 0];
+      onGlobe = !rock && built.onPlanet(e.clientX - r.left, e.clientY - r.top, cssW, cssH);
       root.setPointerCapture(e.pointerId);
       root.style.cursor = "grabbing";
     };
     const onUp = (e) => {
       if (!drag || e.pointerId !== drag.id) return;
       if (drag.rock) built.release();
+      // A pointer that rested before letting go shouldn't keep the planet spinning.
+      else if (performance.now() - drag.t > 80) spin = [0, 0];
       drag = null;
       root.style.cursor = idleCursor;
       if (root.hasPointerCapture(e.pointerId)) root.releasePointerCapture(e.pointerId);
@@ -1528,9 +1561,11 @@ function AsteroidBeltPlanet({
       const dt = Math.min(raw / 1e3, 0.05);
       last = now;
       clock += dt;
-      time += dt * (paramsRef.current.speed + fling);
-      fling = approach(fling, 0, dt, drag ? 0.6 : 0.8);
-      if (!drag) tiltOffset = approach(tiltOffset, 0, dt, 0.9);
+      time += dt * paramsRef.current.speed;
+      if (!drag) {
+        rotate(spin[0] * dt, spin[1] * dt);
+        spin = [approach(spin[0], 0, dt, 2.5), approach(spin[1], 0, dt, 2.5)];
+      }
       built.step(dt, cssW, cssH);
       const hit = shatter ? built.rockCircle(cssW, cssH) : null;
       if (hit) {
