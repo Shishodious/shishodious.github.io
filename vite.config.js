@@ -59,15 +59,15 @@ const prerender = () => {
       });
       try {
         const { pages, SITE_URL } = await server.ssrLoadModule('/src/seo/snapshot.js');
-        // The home hero's puppet is its LCP image, but the app only creates the
+        // The home comic's puppet is its LCP image, but the app only creates the
         // <img> after the JS runs: preload it so the fetch starts with the HTML.
-        // srcset and sizes match the <img> in src/landing/Hero.jsx.
+        // srcset and sizes match the puppet in src/landing/Comic.jsx.
         const assets = await readdir(resolve(outDir, 'assets'));
         const big = assets.find((f) => /^avatar-(?!720-)[\w-]+\.webp$/.test(f));
         const small = assets.find((f) => /^avatar-720-[\w-]+\.webp$/.test(f));
         const homePreload =
           big && small
-            ? `<link rel="preload" as="image" href="/assets/${big}" imagesrcset="/assets/${small} 720w, /assets/${big} 1228w" imagesizes="(min-width: 1024px) 52vw, min(100vw, 34rem)" fetchpriority="high" />\n    `
+            ? `<link rel="preload" as="image" href="/assets/${big}" imagesrcset="/assets/${small} 720w, /assets/${big} 1228w" imagesizes="(min-width: 1024px) 60vw, 100vw" fetchpriority="high" />\n    `
             : '';
         for (const page of pages) {
           const file = page.path === '/' ? 'index.html' : `${page.path.slice(1)}.html`;
