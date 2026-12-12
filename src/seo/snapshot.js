@@ -136,13 +136,17 @@ const pageFor = {
     jsonLd: graph(personLd, serviceLd(service, { serviceType: "Brand website design and development" }), breadcrumb(service)),
     html: body(`<h1>${esc(service.name)} by ${esc(person.name)}</h1>
 <p>${esc(`${brand.headline.before} ${brand.headline.circled} ${brand.headline.after}`)}</p>
-<section><h2>How a brand site gets made</h2><ol>${brand.process
-      .map((step) => `<li><h3>${esc(step.title)}</h3><p>${esc(step.body)}</p><p>Delivers: ${esc(step.yields.join(", "))}</p></li>`)
+<section><h2>What every site comes with</h2><ol>${brand.offerings
+      .map((item) => `<li><h3>${esc(item.title)}</h3><p>${esc(item.body)}</p></li>`)
       .join("")}</ol></section>
+<section><h2>Brand sites built</h2>${list(
+      brand.work
+        .filter((site) => site.link)
+        .map((site) => `${link(site.link, site.title)}: ${esc(site.client)}, ${esc(site.year)}`),
+    )}</section>
 <section><h2>${esc(brand.seo.title.join(" "))}</h2><p>${esc(brand.seo.intro)}</p>${brand.seo.groups
       .map((group) => `<h3>${esc(group.title)}</h3><p>${esc(group.body)}</p>${list(group.items.map(esc))}`)
-      .join("")}</section>
-<section><h2>What's included</h2>${list(brand.deliverables.map(esc))}</section>`),
+      .join("")}</section>`),
   }),
 
   apps: (service) => ({

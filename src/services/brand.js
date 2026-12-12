@@ -1,6 +1,16 @@
 // Content for the Brand Websites world — styled after a film's press kit:
-// a credits block, chapters for the process, work shown as framed artefacts.
+// a credits block, work shown as framed artefacts, and what's on offer.
 // Draft copy: edit freely, the chapters only render what's here.
+
+import crewUp from "../assets/sites/crew-up.jpg";
+import momentum from "../assets/sites/momentum-site.jpg";
+import glamcy from "../assets/sites/glamcy.jpg";
+import investorsHome from "../assets/sites/investors-home.jpg";
+import applauseReality from "../assets/sites/applause-reality.jpg";
+import skillUpBootcamp from "../assets/sites/skill-up-bootcamp.jpg";
+import kikiLaserSpa from "../assets/sites/kiki-laser-spa.jpg";
+import lathamGateway from "../assets/sites/latham-gateway.jpg";
+import lathamSenior from "../assets/sites/latham-senior.jpg";
 
 export const credits = {
   title: "Brand Sites",
@@ -23,31 +33,30 @@ export const pulls = [
   { source: "The build", quote: "Fast, accessible, easy to edit" },
 ];
 
-export const process = [
+export const offerings = [
   {
-    title: "Listen",
-    body: "Who you are, who the site is for, and the one thing it has to make people do.",
-    yields: ["Brief", "Sitemap", "Success measure"],
+    title: "Standout landing pages",
+    body: "Advanced hero sections and landing pages, with motion and 3D where they help tell your story.",
   },
   {
-    title: "Direction",
-    body: "A visual language before a single page: type, colour, imagery, and how things move.",
-    yields: ["Moodboard", "Type & colour system", "Motion principles"],
+    title: "Up to 5 pages",
+    body: "Every page designed to match, so the whole site looks and feels like one brand.",
   },
   {
-    title: "Design",
-    body: "Key pages designed at real sizes, phone first, with the real copy in place from day one.",
-    yields: ["Page designs", "Responsive layouts", "Clickable prototype"],
+    title: "SEO & AEO",
+    body: "Set up so people can find you on Google, and AI assistants can understand and quote you.",
   },
   {
-    title: "Build",
-    body: "Hand-built in React and Next.js, animated with GSAP, wired to a CMS your team can edit.",
-    yields: ["Production code", "Headless CMS", "SEO & metadata"],
+    title: "Easy-to-edit CMS",
+    body: "Change text, images and posts yourself, whenever you like. No developer needed.",
   },
   {
-    title: "Launch",
-    body: "Performance-checked, deployed on your domain, and handed over with a walkthrough.",
-    yields: ["Deployment", "Analytics", "Handover"],
+    title: "Domain support",
+    body: "Help choosing your domain name, connecting it and getting the site live on it.",
+  },
+  {
+    title: "One month of support",
+    body: "Fixes, small changes and answers to your questions for a full month after handover.",
   },
 ];
 
@@ -87,23 +96,93 @@ export const seo = {
  */
 export const work = [
   {
-    id: "us-client",
-    title: "Production website",
-    client: "US-based client",
-    role: "Front end + CMS integration",
-    stack: ["React", "Headless CMS"],
-    nda: true,
+    id: "crew-up",
+    title: "Crew Up",
+    client: "Event crew app",
+    year: "2026",
+    role: "Design + build",
+    stack: ["Next.js", "GSAP", "Lenis"],
+    src: crewUp,
+    link: "https://crewup.live/",
   },
-];
-
-export const deliverables = [
-  "Brief, sitemap & success measure",
-  "Visual direction & type system",
-  "Responsive page design",
-  "Custom React / Next.js build",
-  "Motion & interaction",
-  "Headless CMS your team can edit",
-  "SEO foundations & social previews",
-  "Performance & accessibility pass",
-  "Launch, analytics & handover",
+  {
+    id: "momentum",
+    title: "Momentum",
+    client: "AI content engine",
+    year: "2026",
+    role: "Design + build",
+    stack: ["Next.js", "Three.js", "Sanity"],
+    src: momentum,
+    link: "https://momentum.hypeliv.com/",
+  },
+  {
+    id: "glamcy",
+    title: "Glamcy",
+    client: "D2C brand",
+    year: "2026",
+    role: "3D web + build",
+    stack: ["Next.js", "Three.js", "GSAP"],
+    src: glamcy,
+    link: "https://glamcy.in/",
+  },
+  {
+    id: "latham-senior-community",
+    title: "Latham Senior Community",
+    client: "Senior care",
+    year: "2026",
+    role: "Design + build",
+    stack: ["Next.js", "Tailwind"],
+    src: lathamSenior,
+    link: "https://latham-senior-community-senior-community-center.up.railway.app/",
+  },
+  {
+    id: "investors-home-realtors",
+    title: "Investors Home Realtors",
+    client: "Real estate",
+    year: "2026",
+    role: "Design + build",
+    stack: ["Next.js", "Three.js", "Resend"],
+    src: investorsHome,
+    link: "https://investorshomerealtors.in/",
+  },
+  {
+    id: "applause-reality",
+    title: "Applause Reality",
+    client: "Real estate",
+    year: "2026",
+    role: "Rebuild off Wix + CMS",
+    stack: ["Next.js", "Sanity", "Lenis"],
+    src: applauseReality,
+    link: "https://www.applausereality.com/",
+  },
+  {
+    id: "skill-up-bootcamp",
+    title: "Skill-Up Bootcamp",
+    client: "Education",
+    year: "2026",
+    role: "Design + build",
+    stack: ["Next.js", "Resend"],
+    src: skillUpBootcamp,
+    link: "https://bootcamp.hypeliv.com/",
+  },
+  {
+    id: "kikis-laser-spa",
+    title: "Kiki's Laser Spa",
+    client: "Beauty & wellness",
+    year: "2025",
+    role: "Design + build",
+    stack: ["React", "Vite"],
+    src: kikiLaserSpa,
+    link: "https://kiki-lazer.vercel.app/",
+  },
+  {
+    id: "latham-gateway",
+    title: "Latham Gateway",
+    client: "Healthcare",
+    year: "2026",
+    role: "Design + build + CMS",
+    stack: ["React", "Three.js", "Sanity"],
+    src: lathamGateway,
+    link: "https://latham-gateway.vercel.app/",
+  },
 ];

@@ -16,9 +16,8 @@ const Experience = lazy(() => import("../components/Experience"));
 const Portfolio = lazy(() => import("../components/Portfolio"));
 const Contact = lazy(() => import("../components/Contact"));
 const CaseStudies = lazy(() => import("../chapters/CaseStudies"));
-const ProcessChapters = lazy(() => import("../chapters/ProcessChapters"));
+const Offerings = lazy(() => import("../chapters/Offerings"));
 const Artefacts = lazy(() => import("../chapters/Artefacts"));
-const Deliverables = lazy(() => import("../chapters/Deliverables"));
 const SeoAeo = lazy(() => import("../chapters/SeoAeo"));
 const VideoAbout = lazy(() => import("../chapters/VideoAbout"));
 const VideoSkills = lazy(() => import("../chapters/VideoSkills"));
@@ -70,21 +69,15 @@ export const services = [
         component: BrandHero,
         props: { credits: brand.credits, headline: brand.headline, pulls: brand.pulls },
       },
+      { id: "work", nav: "Work", component: Artefacts, props: { items: brand.work, index: "01" } },
       {
-        id: "process",
-        nav: "Process",
-        component: ProcessChapters,
-        props: { steps: brand.process, title: "How a brand site gets made." },
+        id: "offer",
+        nav: "What you get",
+        component: Offerings,
+        props: { items: brand.offerings, title: "What every site comes with.", index: "02" },
       },
-      { id: "seo", nav: "SEO", component: SeoAeo, props: { ...brand.seo, index: "02" } },
-      { id: "work", nav: "Work", component: Artefacts, props: { items: brand.work, index: "03" } },
-      {
-        id: "included",
-        nav: "Included",
-        component: Deliverables,
-        props: { items: brand.deliverables, index: "04" },
-      },
-      { ...contact, props: { index: "05" } },
+      { id: "seo", nav: "SEO", component: SeoAeo, props: { ...brand.seo, index: "03" } },
+      { ...contact, props: { index: "04" } },
     ],
   },
   {
