@@ -23,7 +23,7 @@ const SeoAeo = ({ title, intro, groups, index = "02" }) => {
   }, []);
 
   return (
-    <section ref={ref} className="px-6 md:px-12 py-28 md:py-40 bg-elev">
+    <section ref={ref} className="px-6 md:px-12 py-28 md:py-40 bg-gradient-to-b from-elev from-60% to-bg">
       <div className="max-w-[1400px] mx-auto">
         <div className="flex items-center gap-4">
           <span className="font-mono text-xs text-accent tracking-[0.2em]">({index})</span>

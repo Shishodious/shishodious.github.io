@@ -49,7 +49,7 @@ const Framed = ({ item }) => {
     <div className="rounded-2xl border border-ink/15 bg-elev overflow-hidden shadow-[0_30px_60px_-30px_rgba(0,0,0,0.35)]">
       <div className="flex items-center gap-1.5 px-4 h-9 border-b border-ink/10">
         {[0, 1, 2].map((d) => (
-          <span key={d} className="w-2.5 h-2.5 rounded-full bg-ink/15" />
+          <span key={d} className="shrink-0 w-2.5 h-2.5 rounded-full bg-ink/15" />
         ))}
         {item.link && (
           <span className="ml-3 font-mono text-[10px] tracking-[0.1em] text-muted truncate">
@@ -70,7 +70,7 @@ const Framed = ({ item }) => {
   );
 
   return (
-    <article>
+    <article className="min-w-0">
       {item.link ? (
         <a href={item.link} target="_blank" rel="noopener noreferrer" className="group block">
           {frame}
