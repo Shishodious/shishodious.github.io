@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { HiOutlineArrowUpRight } from "react-icons/hi2";
+import BlurImage from "../components/BlurImage";
 import SectionLink from "../shell/SectionLink";
 
 const Meta = ({ item }) => (
@@ -58,13 +59,7 @@ const Framed = ({ item }) => {
         )}
       </div>
       <div className="relative aspect-[16/10] overflow-hidden">
-        <img
-          ref={imgRef}
-          src={item.src}
-          alt={`${item.title} homepage`}
-          loading="lazy"
-          className="absolute inset-0 w-full h-full object-cover object-top"
-        />
+        <BlurImage ref={imgRef} hash={item.hash} src={item.src} alt={`${item.title} homepage`} loading="lazy" />
       </div>
     </div>
   );

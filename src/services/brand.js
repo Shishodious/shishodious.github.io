@@ -11,6 +11,7 @@ import skillUpBootcamp from "../assets/sites/skill-up-bootcamp.jpg";
 import kikiLaserSpa from "../assets/sites/kiki-laser-spa.jpg";
 import lathamGateway from "../assets/sites/latham-gateway.jpg";
 import lathamSenior from "../assets/sites/latham-senior.jpg";
+import hashes from "../assets/sites/hashes.json";
 
 export const credits = {
   title: "Brand Sites",
@@ -92,7 +93,9 @@ export const seo = {
 /**
  * Brand work, shown as framed artefacts. `src` is a screenshot; entries
  * without one (client work under NDA) render as a sealed card instead.
- * Add new builds here: { id, title, client, year, role, stack, src, link }.
+ * Add new builds here: { id, title, client, year, role, stack, src, hash, link }.
+ * `hash` is the blur shown while `src` loads: run `npm run blurhash` after
+ * adding or replacing a screenshot.
  */
 export const work = [
   {
@@ -103,6 +106,7 @@ export const work = [
     role: "Design + build",
     stack: ["Next.js", "GSAP", "Lenis"],
     src: crewUp,
+    hash: hashes["crew-up"],
     link: "https://crewup.live/",
   },
   {
@@ -113,6 +117,7 @@ export const work = [
     role: "Design + build",
     stack: ["Next.js", "Three.js", "Sanity"],
     src: momentum,
+    hash: hashes["momentum-site"],
     link: "https://momentum.hypeliv.com/",
   },
   {
@@ -123,6 +128,7 @@ export const work = [
     role: "3D web + build",
     stack: ["Next.js", "Three.js", "GSAP"],
     src: glamcy,
+    hash: hashes["glamcy"],
     link: "https://glamcy.in/",
   },
   {
@@ -133,6 +139,7 @@ export const work = [
     role: "Design + build",
     stack: ["Next.js", "Tailwind"],
     src: lathamSenior,
+    hash: hashes["latham-senior"],
     link: "https://latham-senior-community-senior-community-center.up.railway.app/",
   },
   {
@@ -143,6 +150,7 @@ export const work = [
     role: "Design + build",
     stack: ["Next.js", "Three.js", "Resend"],
     src: investorsHome,
+    hash: hashes["investors-home"],
     link: "https://investorshomerealtors.in/",
   },
   {
@@ -153,6 +161,7 @@ export const work = [
     role: "Rebuild off Wix + CMS",
     stack: ["Next.js", "Sanity", "Lenis"],
     src: applauseReality,
+    hash: hashes["applause-reality"],
     link: "https://www.applausereality.com/",
   },
   {
@@ -163,6 +172,7 @@ export const work = [
     role: "Design + build",
     stack: ["Next.js", "Resend"],
     src: skillUpBootcamp,
+    hash: hashes["skill-up-bootcamp"],
     link: "https://bootcamp.hypeliv.com/",
   },
   {
@@ -173,6 +183,7 @@ export const work = [
     role: "Design + build",
     stack: ["React", "Vite"],
     src: kikiLaserSpa,
+    hash: hashes["kiki-laser-spa"],
     link: "https://kiki-lazer.vercel.app/",
   },
   {
@@ -183,6 +194,7 @@ export const work = [
     role: "Design + build + CMS",
     stack: ["React", "Three.js", "Sanity"],
     src: lathamGateway,
+    hash: hashes["latham-gateway"],
     link: "https://latham-gateway.vercel.app/",
   },
 ];
