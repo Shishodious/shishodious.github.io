@@ -2,29 +2,12 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const groups = [
-  {
-    category: "Frontend",
-    items: ["React", "Next.js", "Tailwind CSS", "GSAP", "Framer Motion"],
-  },
-  {
-    category: "Backend",
-    items: ["Node.js", "Express", "NestJS", "REST APIs", "WebSockets"],
-  },
-  {
-    category: "Data & Cloud",
-    items: ["PostgreSQL", "MongoDB", "Redis", "AWS", "Strapi"],
-  },
-  {
-    category: "Languages",
-    items: ["TypeScript", "JavaScript", "SQL"],
-  },
-];
-
-const Skills = () => {
+const Skills = ({ groups }) => {
   const sectionRef = useRef(null);
 
   useEffect(() => {
+    // Reduced motion: everything starts (and stays) in its final place.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
 
     const ctx = gsap.context(() => {
@@ -83,7 +66,7 @@ const Skills = () => {
               <span className="md:col-span-3 font-mono text-xs tracking-[0.25em] text-muted uppercase">
                 {category}
               </span>
-              <div className="md:col-span-9 flex flex-wrap gap-x-3 gap-y-2 items-baseline">
+              <div className="md:col-span-9 flex flex-wrap gap-x-5 sm:gap-x-3 gap-y-2 items-baseline">
                 {items.map((item, i) => (
                   <span key={item} className="flex items-baseline gap-3">
                     <span
@@ -93,7 +76,7 @@ const Skills = () => {
                       {item}
                     </span>
                     {i < items.length - 1 && (
-                      <span className="text-accent/50 text-xs select-none">◆</span>
+                      <span className="hidden sm:inline text-accent/50 text-xs select-none">◆</span>
                     )}
                   </span>
                 ))}
@@ -104,7 +87,7 @@ const Skills = () => {
 
         {/* Tail note */}
         <p className="skill-row mt-10 font-mono text-[11px] tracking-[0.25em] text-muted uppercase text-right">
-          — and always learning more
+          + always learning more
         </p>
       </div>
     </section>

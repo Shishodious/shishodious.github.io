@@ -1,10 +1,11 @@
 import { useEffect, useRef } from "react";
-import { Link } from "react-scroll";
+import Link from "../shell/SectionLink";
 import gsap from "gsap";
 import RotatingText from "./RotatingText";
 import VariableProximity from "./VariableProximity";
+import HeroBackdrop from "./HeroBackdrop";
+import Lean from "./effects/Lean";
 import { HiOutlineArrowDown, HiOutlineArrowUpRight } from "react-icons/hi2";
-import me from "../assets/me.jpg";
 
 const marqueeItems = [
   "React",
@@ -31,6 +32,8 @@ const Home = () => {
   const marqueeRef = useRef(null);
 
   useEffect(() => {
+    // Reduced motion: everything starts (and stays) in its final place.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
 
     tl.fromTo(
@@ -79,21 +82,8 @@ const Home = () => {
       ref={homeRef}
       className="relative min-h-screen bg-bg text-ink overflow-hidden"
     >
-      {/* Full-bleed photo, graded into the palette */}
-      <div ref={imageRef} className="absolute inset-0 z-0">
-        <img
-          src={me}
-          alt="Priyanshu Shishodia watching a sunset"
-          // eslint-disable-next-line react/no-unknown-property -- React 18 expects lowercase `fetchpriority`; camelCase triggers a runtime warning
-          fetchpriority="high"
-          className="w-full h-full object-cover"
-          style={{ objectPosition: "62% 35%" }}
-        />
-        {/* Warm grade + legibility gradients */}
-        <div className="absolute inset-0 bg-accent/10 mix-blend-multiply" />
-        <div className="absolute inset-0 bg-gradient-to-b from-bg/80 via-bg/10 to-bg" />
-        <div className="absolute inset-0 bg-gradient-to-l from-bg/60 via-bg/20 to-transparent" />
-      </div>
+      {/* Full-bleed photo split into depth planes, graded into the palette */}
+      <HeroBackdrop imageRef={imageRef} />
 
       {/* Foreground content */}
       <div className="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-12 min-h-screen flex flex-col items-end justify-center text-right pt-24 pb-36">
@@ -110,7 +100,7 @@ const Home = () => {
           </div>
           <p className="font-mono text-sm md:text-base text-muted tracking-wide">
             Hi, I&apos;m{" "}
-            <span className="text-ink">Priyanshu Shishodia</span> — full-stack
+            <span className="text-ink">Priyanshu Shishodia</span>, full-stack
             developer.
           </p>
         </div>
@@ -161,37 +151,32 @@ const Home = () => {
 
         {/* CTAs */}
         <div ref={ctaRef} className="mt-12 flex flex-wrap items-center justify-end gap-6">
-          <Link
-            to="portfolio"
-            smooth
-            duration={700}
-            offset={-70}
-            className="group cursor-pointer inline-flex items-center gap-2 px-7 py-3.5 bg-accent text-bg rounded-full font-grotesk font-medium text-sm tracking-wide hover:bg-ink transition-colors duration-300"
-          >
-            Selected work
-            <HiOutlineArrowUpRight
-              size={15}
-              className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            />
-          </Link>
-          <Link
-            to="contact"
-            smooth
-            duration={700}
-            offset={-70}
-            className="u-link cursor-pointer font-mono text-sm tracking-[0.15em] text-ink uppercase"
-          >
-            Get in touch
-          </Link>
+          <Lean>
+            <Link
+              to="work"
+              className="group cursor-pointer inline-flex items-center gap-2 px-7 py-3.5 bg-accent text-bg rounded-full font-grotesk font-medium text-sm tracking-wide hover:bg-ink transition-colors duration-300"
+            >
+              Selected work
+              <HiOutlineArrowUpRight
+                size={15}
+                className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </Link>
+          </Lean>
+          <Lean tilt={4}>
+            <Link
+              to="contact"
+              className="inline-flex min-h-[44px] items-center cursor-pointer font-mono text-sm tracking-[0.15em] text-ink uppercase outline-none focus-visible:ring-1 focus-visible:ring-accent"
+            >
+              <span className="u-link">Get in touch</span>
+            </Link>
+          </Lean>
         </div>
       </div>
 
       {/* Scroll cue */}
       <Link
         to="about"
-        smooth
-        duration={700}
-        offset={-70}
         className="absolute bottom-24 left-6 md:left-12 z-10 cursor-pointer hidden sm:flex flex-col items-center gap-3"
       >
         <span

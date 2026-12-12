@@ -1,0 +1,42 @@
+# Priyanshu Shishodia
+
+> Video editor, designer and full-stack developer: short-form video and
+> content, and brand websites, one person from start to finish.
+
+Priyanshu Shishodia creates and edits video content and builds websites and
+software. The portfolio has two parts: video editing and content creation, and
+brand websites. Priyanshu is a Software Engineer at
+Hypeliv and open to freelance work, collaborations and full-time roles,
+on-site or remote.
+
+## Video editing & content creation
+
+- [Video editing](https://shishodious.github.io/video): short-form and social
+  edits, content creation, ads and promos, podcasts and talking heads,
+  corporate and brand films, documentary and music videos.
+- Style: tight cuts, considered colour, and pacing built around the story;
+  edits made to hold attention past the first second, including "life
+  crossovers" and gym edits.
+- Tools: CapCut, DaVinci Resolve, After Effects, Premiere Pro.
+
+## Brand websites
+
+- [Brand websites](https://shishodious.github.io/brand): sites that feel like
+  the brand before anyone reads a word, from brief to launch.
+- Every site comes with: advanced landing pages and hero sections, up to 5
+  matching pages, SEO and AEO, a CMS for easy changes, domain support, and
+  one month of support after handover.
+- SEO and AEO handled end to end: technical and on-page SEO, JSON-LD schema,
+  llms.txt, AI crawler access, answer-first copy, and analytics (Search
+  Console, GA4, Tag Manager, Meta Pixel, Microsoft Clarity).
+
+## Contact
+
+- Email: priyanshushishodia008@gmail.com
+- LinkedIn: https://www.linkedin.com/in/priyanshu-shishodia
+- GitHub: https://github.com/Shishodious
+- Instagram: https://www.instagram.com/pryyshuu/
+
+## Optional
+
+- [Résumé](https://shishodious.github.io/Resume.pdf)

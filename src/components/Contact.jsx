@@ -1,17 +1,22 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { FaGithub, FaLinkedin } from "react-icons/fa";
+import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { HiOutlineArrowUpRight } from "react-icons/hi2";
+import Lean from "./effects/Lean";
+import EndScreen from "./EndScreen";
 
-const Contact = () => {
+const Contact = ({ index = "06", service }) => {
   const sectionRef = useRef(null);
 
   useEffect(() => {
+    // Reduced motion: everything starts (and stays) in its final place.
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     gsap.registerPlugin(ScrollTrigger);
 
+    let reveal;
     const ctx = gsap.context(() => {
-      gsap.fromTo(
+      reveal = gsap.fromTo(
         ".contact-reveal",
         { opacity: 0, y: 40 },
         {
@@ -29,20 +34,29 @@ const Contact = () => {
       );
     }, sectionRef);
 
-    return () => ctx.revert();
+    // Tabbing in can land focus before the scroll reveal plays: finish it at once.
+    const section = sectionRef.current;
+    const finish = () => reveal?.progress(1);
+    section?.addEventListener("focusin", finish);
+
+    return () => {
+      section?.removeEventListener("focusin", finish);
+      ctx.revert();
+    };
   }, []);
 
   return (
+    <EndScreen world={service.slug}>
     <section
       ref={sectionRef}
-      className="relative w-full bg-elev text-ink px-6 md:px-12 pt-28 md:pt-40 pb-10 overflow-hidden"
+      className="relative w-full bg-elev text-ink px-6 md:px-12 pt-28 md:pt-40 pb-10 overflow-hidden rounded-2xl md:rounded-[2rem] border border-line shadow-[0_30px_80px_-24px_rgba(0,0,0,0.7)]"
     >
-      <span className="section-watermark font-grotesk">06</span>
+      <span className="section-watermark font-grotesk">{index}</span>
 
       <div className="max-w-[1400px] mx-auto relative z-10">
         {/* Section label */}
         <div className="contact-reveal flex items-center gap-4 mb-14 md:mb-20">
-          <span className="font-mono text-xs text-accent tracking-[0.2em]">(06)</span>
+          <span className="font-mono text-xs text-accent tracking-[0.2em]">({index})</span>
           <span className="font-mono text-xs text-muted tracking-[0.3em] uppercase">
             Contact
           </span>
@@ -63,7 +77,7 @@ const Contact = () => {
 
         <a
           href="mailto:priyanshushishodia008@gmail.com"
-          className="contact-reveal group mt-10 md:mt-14 inline-flex items-center gap-3 font-mono text-sm md:text-lg tracking-wide text-muted hover:text-accent transition-colors duration-300"
+          className="contact-reveal group mt-10 md:mt-14 inline-flex min-h-[44px] items-center gap-3 rounded-sm font-mono text-sm md:text-lg tracking-wide text-muted hover:text-accent transition-colors duration-300 outline-none focus-visible:text-accent focus-visible:ring-1 focus-visible:ring-accent focus-visible:ring-offset-4 focus-visible:ring-offset-bg"
         >
           <span className="u-link break-all">priyanshushishodia008@gmail.com</span>
           <HiOutlineArrowUpRight
@@ -74,24 +88,30 @@ const Contact = () => {
 
         {/* Form + socials */}
         <div className="mt-20 md:mt-28 grid md:grid-cols-12 gap-12 md:gap-8">
-          {/* Left — socials */}
+          {/* Left: socials */}
           <div className="contact-reveal md:col-span-4 space-y-8">
             <p className="text-muted font-light text-base leading-[1.85] max-w-sm">
-              Taking on freelance projects and open to full-time roles —
-              on-site or remote. The form works, or just say hi on either
-              of these.
+              Open to freelance edits, collabs, and full-time roles,
+              on-site or remote. Video editing, content, brand sites or
+              products: the form works, or just say hi on either of
+              these.
             </p>
             <div className="flex flex-col gap-1">
               {[
                 {
-                  label: "LinkedIn",
+                  label: "priyanshu-shishodia",
                   icon: <FaLinkedin size={15} />,
                   href: "https://www.linkedin.com/in/priyanshu-shishodia",
                 },
                 {
-                  label: "GitHub",
+                  label: "Shishodious",
                   icon: <FaGithub size={15} />,
-                  href: "https://github.com/prishushishodia",
+                  href: "https://github.com/Shishodious",
+                },
+                {
+                  label: "pryyshuu",
+                  icon: <FaInstagram size={15} />,
+                  href: "https://www.instagram.com/pryyshuu/",
                 },
               ].map(({ label, icon, href }) => (
                 <a
@@ -99,7 +119,7 @@ const Contact = () => {
                   href={href}
                   target="_blank"
                   rel="noreferrer"
-                  className="group flex items-center justify-between py-4 border-b border-line text-muted hover:text-ink transition-colors duration-300"
+                  className="group flex items-center justify-between py-4 border-b border-line text-muted hover:text-ink transition-colors duration-300 outline-none focus-visible:text-ink focus-visible:border-accent"
                 >
                   <span className="flex items-center gap-3 font-mono text-xs tracking-[0.2em] uppercase">
                     {icon}
@@ -107,14 +127,14 @@ const Contact = () => {
                   </span>
                   <HiOutlineArrowUpRight
                     size={15}
-                    className="text-accent opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300"
+                    className="text-accent opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 group-focus-visible:opacity-100 group-focus-visible:translate-x-0 transition-all duration-300"
                   />
                 </a>
               ))}
             </div>
           </div>
 
-          {/* Right — form */}
+          {/* Right: form */}
           <div className="contact-reveal md:col-span-7 md:col-start-6">
             <form
               action="https://getform.io/f/bgdplwda"
@@ -148,6 +168,18 @@ const Contact = () => {
                                focus:outline-none focus:border-accent transition-colors duration-300"
                   />
                 </div>
+                <div>
+                  <label className="block mb-2 font-mono text-[10px] tracking-[0.25em] text-muted uppercase">
+                    Phone <span className="normal-case text-ink/30">(optional)</span>
+                  </label>
+                  <input
+                    type="tel"
+                    name="phone"
+                    placeholder="+91 98765 43210"
+                    className="w-full bg-transparent border-b border-ink/15 py-3 text-ink text-base font-light placeholder:text-ink/25
+                               focus:outline-none focus:border-accent transition-colors duration-300"
+                  />
+                </div>
               </div>
 
               <div>
@@ -164,17 +196,19 @@ const Contact = () => {
                 />
               </div>
 
-              <button
-                type="submit"
-                className="group inline-flex items-center gap-2 px-8 py-4 bg-accent text-bg rounded-full font-grotesk font-medium text-sm tracking-wide
-                           hover:bg-ink transition-colors duration-300"
-              >
-                Send message
-                <HiOutlineArrowUpRight
-                  size={15}
-                  className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </button>
+              <Lean>
+                <button
+                  type="submit"
+                  className="group inline-flex items-center gap-2 px-8 py-4 bg-accent text-bg rounded-full font-grotesk font-medium text-sm tracking-wide
+                             hover:bg-ink transition-colors duration-300"
+                >
+                  Send message
+                  <HiOutlineArrowUpRight
+                    size={15}
+                    className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  />
+                </button>
+              </Lean>
             </form>
           </div>
         </div>
@@ -190,6 +224,7 @@ const Contact = () => {
         </footer>
       </div>
     </section>
+    </EndScreen>
   );
 };
 

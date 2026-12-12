@@ -1,0 +1,83 @@
+/* src/worlds.css
+ *
+ * Each service is a "world": one set of colour channels that every Tailwind
+ * token (bg, elev, ink, muted, accent, line) reads through. Layout sets
+ * data-world on <html>, so switching service recolours the whole shell.
+ * Channels are bare "r g b" triples so Tailwind's /<alpha> modifiers work.
+ * --glow is how strongly the chooser's haze tints toward the accent.
+ */
+
+/* Apps & Products (and the fallback) — the original warm black and orange */
+:root,
+[data-world="apps"] {
+  --bg: 13 12 10;
+  --elev: 20 18 15;
+  --ink: 237 232 223;
+  --muted: 142 136 122;
+  --accent: 255 92 40;
+  --theme: #0d0c0a;
+  --glow: 0.5;
+  color-scheme: dark;
+}
+
+/* The home page — minimal: off-white paper, near-black ink, one red accent */
+[data-world="gate"] {
+  --bg: 245 245 245;
+  --elev: 236 236 236;
+  --ink: 22 22 22;
+  --muted: 106 106 106;
+  --accent: 206 32 48;
+  --theme: #f5f5f5;
+  --glow: 0.2;
+  color-scheme: light;
+}
+
+/* Video Editing — dark cinema: cold black, bone white, projector red */
+[data-world="video"] {
+  --bg: 9 9 11;
+  --elev: 18 18 22;
+  --ink: 242 239 233;
+  --muted: 128 126 134;
+  --accent: 229 50 45;
+  --theme: #09090b;
+  --glow: 0.3;
+  color-scheme: dark;
+}
+
+/* Panels inside the Video world's deck: the same tokens, re-toned per slide */
+[data-tone="bone"] {
+  --bg: 214 212 206;
+  --elev: 200 198 192;
+  --ink: 14 14 16;
+  --muted: 84 82 78;
+  --accent: 190 34 30;
+}
+[data-tone="ash"] {
+  --bg: 58 58 62;
+  --elev: 70 70 74;
+  --ink: 242 239 233;
+  --muted: 186 184 178;
+  --accent: 255 104 96;
+}
+
+/* The Video hero: warm off-white paper, like a page of notes */
+[data-tone="paper"] {
+  --bg: 241 240 236;
+  --elev: 230 229 225;
+  --ink: 20 20 20;
+  --muted: 110 108 104;
+  --accent: 200 36 32;
+}
+
+
+/* Brand Websites — light paper, ink black, A24 red */
+[data-world="brand"] {
+  --bg: 239 237 233;
+  --elev: 230 227 221;
+  --ink: 18 18 18;
+  --muted: 104 100 95;
+  --accent: 200 38 28;
+  --theme: #efede9;
+  --glow: 0.28;
+  color-scheme: light;
+}
