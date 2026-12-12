@@ -68,6 +68,22 @@ export const work = {
   title: "My work",
   edits: [
     {
+      id: "carve-edit",
+      title: "Carve Edit",
+      length: "0:25",
+      ratio: "16 / 9",
+      src: "/media/carve-edit.mp4",
+      poster: "/media/carve-edit.jpg",
+    },
+    {
+      id: "bike-labyrinth",
+      title: "Bike Labyrinth",
+      length: "0:17",
+      ratio: "1080 / 516",
+      src: "/media/bike-labyrinth.mp4",
+      poster: "/media/bike-labyrinth.jpg",
+    },
+    {
       id: "carve-reel",
       title: "Carve",
       length: "0:13",
